@@ -97,13 +97,26 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             const recentViolations = violations.slice(-10).reverse();
             
-            violationsList.innerHTML = recentViolations.map(violation => `
-                <div class="violation-item">
-                    <div class="violation-type">${violation.type}</div>
-                    <div class="violation-content">${violation.content}</div>
-                    <div class="violation-time">${formatTime(violation.timestamp)}</div>
-                </div>
-            `).join('');
+            violationsList.innerHTML = recentViolations.map(violation => {
+                const category = violation.category || 'GENERAL';
+                const severity = violation.severity || 'medium';
+                const reason = violation.reason || 'Inappropriate content detected';
+                
+                return `
+                    <div class="violation-item severity-${severity}">
+                        <div class="violation-header">
+                            <span class="violation-category">${category.replace('_', ' ')}</span>
+                            <span class="violation-severity ${severity}">${severity.toUpperCase()}</span>
+                        </div>
+                        <div class="violation-content">${violation.content}</div>
+                        <div class="violation-reason">${reason}</div>
+                        <div class="violation-meta">
+                            <span class="violation-type">${violation.type}</span>
+                            <span class="violation-time">${formatTime(violation.timestamp)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
     }
     

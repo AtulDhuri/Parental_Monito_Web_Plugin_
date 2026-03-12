@@ -1,0 +1,42 @@
+# Distribution packages (for sharing with users)
+dist/
+*.zip
+
+# Protected distribution folders
+*PROTECTED*/
+Family-Safety-Monitor-*/
+
+# Development files
+node_modules/
+.env
+.env.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Temporary folders
+tmp/
+temp/
